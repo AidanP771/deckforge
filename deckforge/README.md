@@ -75,19 +75,33 @@ See `claude/skills/deckforge/references/spec.md` for every layout and field, and
 ```
 bin/deckforge.js          CLI
 src/collect.js            git + gh facts → .deckforge/context/latest.json
-src/render.js             layouts → HTML
-src/build.js              deck.json → build/index.html (offline: assets copied in)
-src/lint.js               density, claim headlines, sources, em dashes
-src/snap.js               Playwright screenshots + overflow and diagram-scale checks
-themes/drafting.css       theme: each slide is a drawing sheet with a title block
-themes/runtime.js         Mermaid, Chart.js, Reveal init in the browser
+src/render.js             layouts and reveal.js attributes → HTML
+src/build.js              deck.json → build/index.html (offline: assets copied in); theme list
+src/lint.js               density, claim headlines, sources, em dashes, motion fields
+src/snap.js               Playwright screenshots (final state) + overflow and diagram-scale checks
+themes/base.css           structure every theme shares; never overrides reveal.js positioning
+themes/aurora.css, .js    default theme: dark glow, glass cards, particle background
+themes/drafting.css       quiet theme: each slide is a drawing sheet with a title block
+themes/runtime.js         Mermaid, Chart.js, count-ups, diagram draw-in, Reveal init
 templates/                standup and present skeletons
 claude/                   skill, deck-analyst, deck-critic, /standup, /present
 ```
 
-## Theme
+## Themes and motion
 
-Every slide is a sheet from a drawing set: the title block along the bottom shows the
-project, sheet number, git revision and date, so a printed or screenshotted slide always
-says where and when it came from. Headlines are wide and heavy; everything else is quiet.
-Change the accent or switch to dark in `config.theme`, or add per-deck `css`.
+Decks are real reveal.js: slide transitions, fragments, auto-animate, backgrounds, vertical
+stacks, speaker view, overview, zoom, search and PDF export all work, and `deck.json` can ask
+for any of them per slide (`steps`, `autoAnimate`, `draw`, `lines`, `transition`, `background`,
+`visibility`; see `spec.md`). deckforge never overrides how reveal.js positions or shows a
+slide; layouts live inside each slide, so transitions stay clean.
+
+- **aurora** (default): a dark stage with an indigo-to-pink glow, a particle field that
+  reacts to the mouse, glass cards, and short staggered entrances. Numbers count up, charts
+  animate in and diagrams can draw themselves.
+- **drafting**: every slide is a sheet from a drawing set, with a title block showing the
+  project, sheet number, git revision and date. Quiet and printable.
+
+Pick one in `.deckforge/config.json` (`"theme": { "name": "drafting" }`) or per deck
+(`"theme": "drafting"`). Override reveal.js options in `config.reveal` or a deck's `reveal`,
+and add per-deck `css`. `deckforge snap` loads the deck with `?snap`, which shows each
+slide's final state with motion off, so screenshots never catch a transition halfway.

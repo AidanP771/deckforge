@@ -62,11 +62,27 @@ state → `stateDiagram-v2`; class → `classDiagram`; schedule → `timeline` l
 `gantt`. Keep a diagram under about 12 nodes; split larger ones (context diagram, then level 0).
 Mermaid `erDiagram` does not support a `direction` line in this version.
 
+Motion: the deck is real reveal.js, so plan motion as part of the story, not decoration.
+The theme already gives every slide a transition and a short entrance; add the rest on
+purpose (fields in `references/spec.md`, "Motion and reveal.js features"):
+- **Build when order matters.** `steps` on a list, board, cards or table the presenter talks
+  through one item at a time. Leave it off when the audience needs the whole picture at once.
+- **Morph to connect two slides.** `autoAnimate` on a pair: a statement that becomes the
+  headline of the detail slide, or the same items rearranged (give them matching `id`s).
+- **Draw diagrams in.** `draw: true` on DFDs, ERDs and flows, so edges appear after the boxes.
+- **Walk through code.** `lines: "1|2-3|4"` instead of one wall of code.
+- **Emphasise rarely.** One or two `transition: "zoom"` slides, a `background` on the close,
+  `particles: 1` on the title and close. Lint warns if more than a third of slides change
+  their transition or most slides build step by step.
+- **Backup slides** after the close get `visibility: "uncounted"`.
+
 ## Stage 3: build and critique (delegate to `deck-critic`)
 
 Run `deckforge check <name>` (build + lint + snap). Then hand off to the **deck-critic**
 subagent, which views the screenshots in `decks/<name>/build/snaps/` and `report.json`, and
-returns a prioritized list of fixes. Apply them to `deck.json` and run `check` again.
+returns a prioritized list of fixes. Screenshots show each slide's final state (all steps
+shown, no transitions), so the critic judges layout; it judges motion from `deck.json`.
+Apply the fixes to `deck.json` and run `check` again.
 Stop after two rounds, or when lint has no errors and the critic has no high-priority items.
 
 If `snap` reports Playwright or Chrome missing, continue with lint only and tell the user
@@ -75,7 +91,7 @@ how to enable screenshots (`npx playwright install chromium`, or `DECKFORGE_CHRO
 ## Stage 4: hand off
 
 Tell the user the path to `build/index.html`, that `deckforge serve` presents it
-(S opens speaker notes, `?print-pdf` then print gives a PDF), and list any claims you could
+(S opens speaker notes, Esc shows the overview, `?print-pdf` then print gives a PDF), and list any claims you could
 not source. For standups, after the user confirms the standup happened, run `deckforge mark`
 so the next one starts from here.
 

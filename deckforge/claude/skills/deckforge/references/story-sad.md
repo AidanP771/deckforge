@@ -29,3 +29,9 @@ Act 3, design and delivery (3 to 5 slides)
 Rules: every model on a slide must match the team's actual docs (cite the file). Use the
 course's notation terms (actor, process, data store, external entity, cardinality). One
 model per slide; split big models rather than shrinking them.
+
+Motion for this arc: slide 2 and the slide after it are a natural `autoAnimate` pair (the
+problem statement becomes the headline of the detail). Build the stakeholder list and the
+risks with `steps`. Give DFDs and the ERD `draw: true`, and the data model `transition: "zoom"`
+if you want one emphasis moment. Close with `particles: 1` and a `background` gradient.
+Put backup slides (assumptions, extra models) after the close with `visibility: "uncounted"`.

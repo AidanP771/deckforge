@@ -15,3 +15,6 @@ Audience: the team and maybe an instructor. Goal: surface progress and unblock p
 
 Rules: incremental only (since last mark). No architecture explanations. Every board item
 links to an issue or PR in `ref`.
+
+Motion for standups: keep it light so the meeting stays fast. Metrics count up on their own.
+Use `steps` on the board only if the team talks through it column by column; otherwise none.

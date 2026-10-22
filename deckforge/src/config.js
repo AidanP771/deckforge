@@ -7,7 +7,10 @@ export const DEFAULT_CONFIG = {
   team: [],
   docs: ['README.md', 'docs'],
   decksDir: 'decks',
-  theme: { mode: 'light', accent: '#F2A900' },
+  // name is a theme in themes/ (aurora | drafting); mode and accent override its defaults.
+  theme: { name: 'aurora', mode: null, accent: null },
+  // Passed to Reveal.initialize over the theme's defaults; a deck's "reveal" wins over this.
+  reveal: {},
   style: { maxWords: 35, maxPoints: 5, maxHeadlineChars: 90, banEmDash: true },
   github: { project: { owner: null, number: null } },
   plantuml: { jar: null, server: 'https://www.plantuml.com/plantuml' }
@@ -29,6 +32,7 @@ export function loadConfig(root) {
   return {
     ...DEFAULT_CONFIG, ...user,
     theme: { ...DEFAULT_CONFIG.theme, ...user.theme },
+    reveal: { ...DEFAULT_CONFIG.reveal, ...user.reveal },
     style: { ...DEFAULT_CONFIG.style, ...user.style },
     github: { ...DEFAULT_CONFIG.github, ...user.github },
     plantuml: { ...DEFAULT_CONFIG.plantuml, ...user.plantuml }

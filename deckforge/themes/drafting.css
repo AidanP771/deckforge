@@ -45,11 +45,9 @@ html[data-mode="dark"] {
 
 html, body { background: var(--paper); }
 .reveal { font-family: var(--font); color: var(--ink); font-size: 26px; }
-.reveal .slides { text-align: left; }
-.reveal .slides > section { padding: 0 !important; top: 0 !important; height: 100% !important; box-sizing: border-box; }
-.reveal .slides > section.present { display: flex !important; flex-direction: column; }
-html.reveal-print .reveal .slides > section { display: flex !important; flex-direction: column; height: 720px !important; }
 .reveal a { color: var(--info); }
+.reveal .progress { color: var(--accent); }
+.reveal .controls { color: var(--ink-2); }
 .reveal code { font-family: var(--mono); font-size: .85em; background: var(--panel); padding: .05em .3em; border-radius: 3px; }
 .reveal strong { font-weight: 700; }
 
@@ -99,8 +97,9 @@ html.reveal-print .reveal .slides > section { display: flex !important; flex-dir
 .viz-chart { position: relative; }
 .viz-chart canvas { position: absolute; inset: 0; }
 .viz-image img { max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid var(--rule); }
-.viz-code { font-size: 19px; line-height: 1.45; background: var(--panel); padding: 22px 26px; border-left: 4px solid var(--accent); overflow: auto; align-items: flex-start; justify-content: flex-start; box-shadow: none; width: auto; }
-.viz-code code { background: none; padding: 0; font-size: inherit; white-space: pre; }
+.viz-code { font-size: 19px; line-height: 1.45; background: var(--panel); border-left: 4px solid var(--accent); overflow: hidden; align-items: flex-start; justify-content: flex-start; box-shadow: none; width: auto; }
+/* Padding sits on <code> so the highlight plugin's stacked step copies line up */
+.viz-code code { display: block; background: var(--panel); padding: 22px 26px; font-size: inherit; white-space: pre; }
 .viz-error { font-family: var(--mono); font-size: 16px; color: var(--blocked); white-space: pre-wrap; border: 2px dashed var(--blocked); padding: 14px; }
 
 /* Metrics */
@@ -178,3 +177,12 @@ html.reveal-print .reveal .slides > section { display: flex !important; flex-dir
 /* Short content sits in the optical middle instead of hugging the headline */
 .layout-metrics .slide-body, .layout-timeline .slide-body, .layout-code .slide-body { justify-content: center; padding-bottom: 40px; }
 .layout-code .viz-code { flex: 0 1 auto; font-size: 22px; }
+
+/* Added with the reveal-native pipeline: eyebrow, cards, team names */
+.eyebrow { font-size: 18px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 12px; }
+.card { border-top: 6px solid var(--accent); background: var(--panel); padding: 22px 24px; }
+.card h3 { font-size: 26px; font-weight: 700; margin-bottom: 10px !important; }
+.card p { margin: 0; font-size: 20px; color: var(--ink-2); line-height: 1.35; }
+.card-kicker { display: block; font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); margin-bottom: 8px; }
+.tb-name + .tb-name::before { content: ', '; }
+.tb-sheet { display: flex; }

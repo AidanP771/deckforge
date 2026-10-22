@@ -31,14 +31,19 @@ export async function snap(deckDir) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   const consoleErrors = [];
   page.on('pageerror', e => consoleErrors.push(String(e)));
-  await page.goto(pathToFileURL(html).href);
+  // ?snap tells the runtime to show every slide's final state: no transitions,
+  // all fragments visible, charts and counters finished.
+  await page.goto(`${pathToFileURL(html).href}?snap`);
   await page.waitForFunction(() => window.__deckReady === true, null, { timeout: 30000 });
 
-  const total = await page.evaluate(() => Reveal.getTotalSlides());
+  // Leaf slides in reading order: slides inside vertical stacks and uncounted
+  // backup slides too (Reveal.getSlides() leaves the backups out).
+  const leaves = () => [...document.querySelectorAll('.reveal .slides section:not(.stack)')];
+  const total = await page.evaluate(`(${leaves})().length`);
   const slides = [];
   for (let i = 0; i < total; i++) {
-    await page.evaluate(n => Reveal.slide(n), i);
-    await page.waitForTimeout(450);
+    await page.evaluate(`(() => { const { h, v } = Reveal.getIndices((${leaves})()[${i}]); Reveal.slide(h, v); })()`);
+    await page.waitForTimeout(150);
     const file = path.join(outDir, `${String(i + 1).padStart(2, '0')}.png`);
     await page.screenshot({ path: file });
     const checks = await page.evaluate(() => {
