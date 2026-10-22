@@ -35,7 +35,9 @@ export function lint(deckDir, config) {
   if (themeName && !THEMES[themeName]) add(0, 'error', 'theme', `Unknown theme "${themeName}". Known: ${Object.keys(THEMES).join(', ')}.`);
   const slides = flatten(deck.slides);
   if (!slides.length) add(0, 'error', 'empty', 'Deck has no slides.');
-  if (deck.type === 'standup' && slides.length > 7) add(0, 'warn', 'standup-length', `Standup has ${slides.length} slides; aim for 4 to 6.`);
+  // Count the main path only: lower slides in a vertical stack are optional detail
+  const mainPath = (deck.slides || []).length;
+  if (deck.type === 'standup' && mainPath > 7) add(0, 'warn', 'standup-length', `Standup has ${mainPath} slides; aim for 4 to 6.`);
 
   // Motion budget: one deck-wide transition, steps where order matters
   const custom = slides.filter(s => s.transition).length;

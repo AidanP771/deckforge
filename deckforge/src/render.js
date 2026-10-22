@@ -169,7 +169,8 @@ function titleBlock(deck, i, n) {
     `<div class="tb-cell${c ? ` ${c}` : ''}"><span class="tb-k">${esc(k)}</span><span class="tb-v">${esc(v)}</span></div>`).join('')}</footer>`;
 }
 
-const BG_KEYS = ['color', 'gradient', 'image', 'video', 'iframe', 'size', 'position', 'repeat', 'opacity', 'transition'];
+// "interactive" with "iframe" lets the audience click inside the embedded page
+const BG_KEYS = ['color', 'gradient', 'image', 'video', 'iframe', 'interactive', 'size', 'position', 'repeat', 'opacity', 'transition'];
 function background(bg) {
   if (!bg) return {};
   if (typeof bg !== 'string') return bg;

@@ -71,7 +71,7 @@ These map straight onto reveal.js, so everything reveal.js does with them works:
 | `lines` | code | step through highlighted lines, e.g. `"1|2-3|4"` |
 | `transition` | any slide | override the deck transition: `none`, `fade`, `slide`, `convex`, `concave`, `zoom`, or `"zoom-in fade-out"` |
 | `transitionSpeed` | any slide | `default`, `fast`, `slow` |
-| `background` | any slide | a color, a CSS gradient, an image path or a video path; or `{ color, gradient, image, video, size, position, opacity }` |
+| `background` | any slide | a color, a CSS gradient, an image path or a video path; or `{ color, gradient, image, video, iframe, interactive, size, position, opacity }`. `{ "iframe": "media/page.html", "interactive": true }` fills the slide with a live, clickable page (e.g. an Archify viewer); put it on the lower slide of a `stack` so the presenter can step down into it |
 | `particles` | any slide (aurora) | strength of the particle background, 0 to 1 (default .3; 1 on title and close) |
 | `visibility` | any slide | `"uncounted"` for backup slides after the close, `"hidden"` to skip a slide |
 | `autoSlide` | any slide | advance after this many milliseconds |
