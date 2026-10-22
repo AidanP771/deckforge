@@ -1,0 +1,15 @@
+{
+  "title": "System presentation",
+  "type": "present",
+  "slides": [
+    { "layout": "title", "kicker": "TODO: course or audience", "title": "TODO: the system in one line", "subtitle": "TODO: who it serves and why" },
+    { "layout": "statement", "headline": "TODO: the problem as one sentence the audience will remember" },
+    { "layout": "split", "headline": "TODO: stakeholders and what each needs", "points": [], "visual": {}, "sources": [] },
+    { "layout": "table", "headline": "TODO: requirements summary", "columns": ["ID", "Requirement", "Priority"], "rows": [], "sources": [] },
+    { "layout": "diagram", "headline": "TODO: use cases", "plantuml": "", "caption": "", "sources": [] },
+    { "layout": "diagram", "headline": "TODO: data flow", "mermaid": "", "caption": "", "sources": [] },
+    { "layout": "diagram", "headline": "TODO: data model", "mermaid": "", "caption": "", "sources": [] },
+    { "layout": "timeline", "headline": "TODO: delivery plan", "items": [], "sources": [] },
+    { "layout": "statement", "headline": "TODO: the one thing to remember" }
+  ]
+}

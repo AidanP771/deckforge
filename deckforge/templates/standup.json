@@ -1,0 +1,11 @@
+{
+  "title": "Standup",
+  "type": "standup",
+  "slides": [
+    { "layout": "title", "kicker": "Sprint N standup", "title": "TODO: one-line sprint status as a claim", "subtitle": "TODO: sprint goal" },
+    { "layout": "metrics", "headline": "TODO: what the numbers say since last standup", "metrics": [], "sources": [] },
+    { "layout": "board", "headline": "TODO: board summary as a claim", "done": [], "doing": [], "blocked": [], "sources": [] },
+    { "layout": "people", "headline": "TODO: who is doing what", "people": [], "sources": [] },
+    { "layout": "points", "headline": "TODO: the decision or help we need today", "points": [], "sources": [] }
+  ]
+}
