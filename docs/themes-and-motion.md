@@ -7,6 +7,8 @@
 | `aurora` (default) | Dark stage with an indigo-to-pink glow, glass cards, a particle background that reacts to the mouse, short staggered entrances | Talks, demos, anything on a projector |
 | `drafting` | Light and quiet; each slide looks like a sheet from a drawing set, with a title block showing project, sheet number, revision and date | Reviews, handouts, printing |
 
+![The same two slides in aurora and drafting](images/themes.png)
+
 Set the theme for every deck in a project in `.deckforge/config.json`:
 
 ```json
@@ -49,6 +51,8 @@ whole deck and steps where order matters will feel calmer than motion on every s
 ```json
 { "layout": "points", "headline": "Three reasons", "steps": true, "points": ["Faster", "Cheaper", "Approved"] }
 ```
+
+![A cards slide with "steps": "pop", one card per click](images/steps.png)
 
 `steps` works on `points`, `split`, `metrics`, `cards`, `board`, `people`, `timeline` and
 `table`. `true` uses a gentle fade-up; you can also name a style:

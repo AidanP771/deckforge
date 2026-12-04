@@ -26,6 +26,15 @@ node bin/deckforge.js check examples/sad-demo
 node bin/deckforge.js pdf examples/sad-demo
 ```
 
+## README images
+
+The images in `docs/images/` are generated from `examples/gallery/deck.json`. If you change
+a theme or a layout, regenerate them so the README stays accurate:
+
+```bash
+npm run readme-images
+```
+
 ## How the code is laid out
 
 ```
@@ -41,7 +50,9 @@ src/collect.js       git and GitHub facts for status decks
 editor/              the visual editor: plain HTML, CSS and JS, no build step
 themes/              base.css (shared structure), one CSS file per theme, runtime.js (browser side)
 templates/           starter decks for `deckforge new`
-examples/sad-demo/   the demo deck
+examples/sad-demo/   the demo deck (`deckforge demo` copies it)
+examples/gallery/    the deck the README images come from
+scripts/             maintenance scripts, such as readme-images.mjs
 docs/                user documentation
 test/                node:test tests
 ```

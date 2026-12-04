@@ -4,7 +4,7 @@
 editor, and deckforge turns them into a polished [reveal.js](https://revealjs.com)
 presentation. It runs in any browser, works offline, and exports to PDF.
 
-![The demo deck in the aurora theme](examples/sad-demo/preview.png)
+![A title slide made with deckforge: "Offline sync doubled Atlas's weekly users" in the aurora theme](docs/images/hero.png)
 
 ```json
 { "layout": "metrics", "headline": "Sprint 2 closed 14 issues, six more than sprint 1",
@@ -13,6 +13,10 @@ presentation. It runs in any browser, works offline, and exports to PDF.
 
 That one entry becomes a slide with big numbers that count up when it appears, styled by the
 theme, with a footer, slide numbers and speaker notes. You don't have to write any HTML or CSS.
+
+![Six slides from the gallery example: metrics, a line chart, a sequence diagram, cards, a status board and a split slide with a diagram](docs/images/gallery.png)
+
+<p align="center"><sub>Every slide above is a few lines of JSON. See <a href="examples/gallery/deck.json">examples/gallery/deck.json</a>.</sub></p>
 
 ## Why deckforge?
 
@@ -25,12 +29,17 @@ writing HTML by hand. deckforge keeps reveal.js and adds:
   [PlantUML](https://plantuml.com) and get a themed diagram. Give a chart its numbers and
   get an animated Chart.js chart.
 - **Themes that look finished.** `aurora` is dark and lively; `drafting` is quiet and
-  printable.
+  printable. Switch with one line, and the same content restyles itself:
+
+  ![The same two slides in the aurora theme and the drafting theme](docs/images/themes.png)
 - **A visual editor** with a live preview, for people who would rather not touch JSON yet.
 - **Checks before you present.** `lint` catches crowded slides and vague headlines, and
   `snap` screenshots every slide to find text that runs off the edge.
 - **All of reveal.js, still there.** Click-by-click builds, auto-animate, transitions,
-  backgrounds, speaker view, overview mode and PDF export.
+  backgrounds, speaker view, overview mode and PDF export. One key, `"steps": "pop"`, builds
+  a slide like this:
+
+  ![A cards slide building one card per click](docs/images/steps.png)
 
 ## Quick start
 
@@ -72,7 +81,11 @@ deckforge edit my-talk
 ```
 
 Your browser opens the editor. Add slides, choose layouts, type your text and watch the
-preview update. Everything saves straight to `deck.json`. The **JSON** panel shows what the
+preview update.
+
+![The visual editor: slide list, form for a metrics slide, live preview and the JSON panel](docs/images/editor.png)
+
+ Everything saves straight to `deck.json`. The **JSON** panel shows what the
 editor writes, so you learn the format as you go. When you're ready to present, press
 **Present ↗**.
 

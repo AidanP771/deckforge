@@ -28,8 +28,12 @@ jobs:
       - run: npm test
       - name: Build the demo deck
         run: node bin/deckforge.js build examples/sad-demo
-      - name: Lint the demo deck
-        run: node bin/deckforge.js lint examples/sad-demo
+      - name: Lint the example decks
+        run: |
+          node bin/deckforge.js lint examples/sad-demo
+          node bin/deckforge.js lint examples/gallery
+      - name: Build the gallery deck
+        run: node bin/deckforge.js build examples/gallery
 
   browser:
     name: PDF and screenshots

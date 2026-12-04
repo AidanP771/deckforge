@@ -9,6 +9,8 @@ deckforge edit my-talk            # a deck in decks/my-talk
 deckforge edit path/to/folder     # any folder that contains a deck.json
 ```
 
+![The visual editor: slide list, form for a metrics slide, live preview and the JSON panel](images/editor.png)
+
 The editor opens in your browser at `http://127.0.0.1:8687/`. Keep the terminal open while
 you work; press **Ctrl+C** in it to stop the editor. Add `--port 9000` to use a different
 port, or `--no-open` if you'd rather open the page yourself.

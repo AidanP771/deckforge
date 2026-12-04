@@ -1,0 +1,91 @@
+{
+  "title": "Atlas quarterly review (sample deck)",
+  "project": "Atlas (sample deck)",
+  "team": ["Riley", "Sam", "Jordan", "Priya"],
+  "slides": [
+    {
+      "layout": "title", "particles": 1,
+      "kicker": "Q3 review",
+      "title": "Offline sync doubled Atlas's weekly users",
+      "subtitle": "What we shipped, what it changed, and the three bets for next quarter.",
+      "notes": "Sample content. Atlas is a made-up field-notes app."
+    },
+    {
+      "layout": "metrics", "steps": true,
+      "eyebrow": "The quarter in numbers",
+      "headline": "Weekly users doubled while pages got faster",
+      "metrics": [
+        { "value": "48k", "label": "weekly active users", "delta": "+2.1x" },
+        { "value": "99.95%", "label": "uptime" },
+        { "value": "1.2s", "label": "median page load", "delta": "-38%" }
+      ]
+    },
+    {
+      "layout": "chart",
+      "eyebrow": "Growth",
+      "headline": "Sign-ups took off the week offline sync shipped",
+      "chart": {
+        "type": "line",
+        "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "series": [
+          { "name": "Weekly users (thousands)", "values": [19, 20, 21, 22, 24, 31, 38, 44, 48] },
+          { "name": "Plan", "values": [19, 21, 23, 25, 27, 29, 31, 33, 35], "dashed": true }
+        ]
+      },
+      "caption": "Offline sync launched in late May."
+    },
+    {
+      "layout": "diagram", "draw": true,
+      "eyebrow": "How it works",
+      "headline": "Notes save on the device first, then sync in the background",
+      "mermaid": "sequenceDiagram\n  participant U as Field worker\n  participant A as Atlas app\n  participant S as Sync service\n  U->>A: Write a note\n  A-->>U: Saved instantly\n  A->>S: Upload when online\n  S-->>A: Merge edits from teammates",
+      "caption": "No spinner, even with no signal."
+    },
+    {
+      "layout": "cards", "steps": "pop",
+      "eyebrow": "Next quarter",
+      "headline": "Three bets, each tied to the biggest support theme",
+      "cards": [
+        { "kicker": "Bet 1", "title": "Shared maps", "text": "Teams asked for one map per site, not one per person." },
+        { "kicker": "Bet 2", "title": "Photo markup", "text": "A third of notes include photos with scribbles." },
+        { "kicker": "Bet 3", "title": "Exports", "text": "Clients want PDF reports without copy and paste." }
+      ]
+    },
+    {
+      "layout": "board",
+      "eyebrow": "Status",
+      "headline": "Sync is done; shared maps are waiting on design",
+      "done": [{ "text": "Offline sync", "owner": "Riley", "ref": "#212" }, { "text": "Conflict merge", "owner": "Sam", "ref": "#230" }],
+      "doing": [{ "text": "Photo markup", "owner": "Priya", "ref": "#241" }, "PDF export spike"],
+      "blocked": [{ "text": "Shared maps", "owner": "Jordan", "ref": "#236" }]
+    },
+    {
+      "layout": "timeline", "steps": true,
+      "eyebrow": "Roadmap",
+      "headline": "Shared maps reach every team by December",
+      "items": [
+        { "date": "Sep", "label": "Offline sync", "status": "done" },
+        { "date": "Oct", "label": "Photo markup", "status": "doing" },
+        { "date": "Nov", "label": "Shared maps beta", "status": "todo" },
+        { "date": "Dec", "label": "Shared maps for all", "status": "todo" }
+      ]
+    },
+    {
+      "layout": "split", "steps": true, "visualStep": true,
+      "eyebrow": "Architecture",
+      "headline": "One local store keeps the app fast and the sync simple",
+      "points": [
+        { "text": "Write locally", "sub": "Every edit lands in the device store" },
+        { "text": "Sync in batches", "sub": "Uploads when a connection appears" },
+        { "text": "Merge on the server", "sub": "Teammates see changes within seconds" }
+      ],
+      "visual": { "mermaid": "flowchart TD\n  App[Atlas app] --> Store[(Local store)]\n  Store --> Queue[Sync queue]\n  Queue --> API[Sync service]\n  API --> DB[(Team database)]" }
+    },
+    {
+      "layout": "statement", "particles": 1,
+      "eyebrow": "The ask",
+      "headline": "Fund one designer for shared maps and we ship in December",
+      "sub": "Everything else on the roadmap is already staffed."
+    }
+  ]
+}

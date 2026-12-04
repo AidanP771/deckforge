@@ -18,6 +18,7 @@ deckforge is now a standalone tool that anyone can install and use.
 - A Node API: `lintDeck`, `pdf`, `createServer`, `SCHEMA` and `renderDeck` alongside the existing exports.
 - Tests (`npm test`) and GitHub Actions CI on Linux, macOS and Windows.
 - A full README, guides in `docs/`, `CONTRIBUTING.md` and an MIT `LICENSE`.
+- README images generated from a new example deck, `examples/gallery`, with `npm run readme-images`.
 
 ### Changed
 
@@ -26,6 +27,8 @@ deckforge is now a standalone tool that anyone can install and use.
 - The `sources` and em-dash lint rules are now opt-in (`style.requireSources`, `style.banEmDash`).
 - `serve` listens on `127.0.0.1` by default; use `--host` to share on your network.
 - Dependencies are found even when npm hoists them into a parent project.
+- Code slides that step through `lines` keep the theme's code size (reveal.js was shrinking them).
+- The editor shows the deck path relative to where you started it.
 
 ### Removed
 

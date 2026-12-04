@@ -168,7 +168,7 @@ export function createServer({ deckDir, config, root, watch = false, editor = fa
       return json(res, 200, {
         layouts: SCHEMA, common: COMMON_FIELDS, motion: MOTION_FIELDS, blanks,
         themes: Object.keys(THEMES), stepStyles: [...STEP_STYLES], defaultTheme: config.theme.name,
-        deckName: path.basename(deckDir), deckPath: deckFile
+        deckName: path.basename(deckDir), deckPath: path.relative(process.cwd(), deckFile) || 'deck.json'
       });
     }
     if (route === '/api/images' && req.method === 'GET') {

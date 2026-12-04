@@ -38,7 +38,8 @@
   ],
   "scripts": {
     "test": "node --test",
-    "demo": "node bin/deckforge.js demo"
+    "demo": "node bin/deckforge.js demo",
+    "readme-images": "node scripts/readme-images.mjs"
   },
   "engines": {
     "node": ">=18"
