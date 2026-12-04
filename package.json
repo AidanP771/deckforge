@@ -1,0 +1,60 @@
+{
+  "name": "deckforge",
+  "version": "0.2.0",
+  "description": "Slide decks as data: write deck.json (or use the visual editor) and get a themed, offline reveal.js presentation.",
+  "author": "AidanP771",
+  "license": "MIT",
+  "homepage": "https://github.com/AidanP771/deckforge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AidanP771/deckforge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AidanP771/deckforge/issues"
+  },
+  "keywords": [
+    "slides",
+    "presentation",
+    "reveal.js",
+    "deck",
+    "mermaid",
+    "plantuml",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "deckforge": "bin/deckforge.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "themes",
+    "templates",
+    "editor",
+    "examples/sad-demo/deck.json"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/deckforge.js demo",
+    "readme-images": "node scripts/readme-images.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.1.1",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@fontsource-variable/space-grotesk": "5.3.0",
+    "chart.js": "4.4.7",
+    "mermaid": "11.4.1",
+    "plantuml-encoder": "1.4.0",
+    "reveal.js": "5.1.0"
+  },
+  "optionalDependencies": {
+    "playwright": "^1.48.2"
+  }
+}

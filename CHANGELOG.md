@@ -1,0 +1,40 @@
+# Changelog
+
+## 0.2.0
+
+deckforge is now a standalone tool that anyone can install and use.
+
+### Added
+
+- `deckforge edit`: a visual editor in the browser, with forms for every layout, a live
+  preview, a JSON panel that shows what each change writes, and lint results.
+- `deckforge serve --watch`: rebuilds when `deck.json` changes and reloads the browser on the
+  same slide. Build errors show in the page. `--open` opens the browser.
+- `deckforge demo`: copies the sample deck into a folder and opens it live, with no setup.
+- `deckforge doctor`: checks your setup and says how to fix anything missing.
+- `deckforge pdf`: PDF export through a headless browser, with `--steps` for one page per click.
+- `deckforge themes` and `deckforge --version`.
+- A `blank` template, now the default for `deckforge new`.
+- A Node API: `lintDeck`, `pdf`, `createServer`, `SCHEMA` and `renderDeck` alongside the existing exports.
+- Tests (`npm test`) and GitHub Actions CI on Linux, macOS and Windows.
+- A full README, guides in `docs/`, `CONTRIBUTING.md` and an MIT `LICENSE`.
+- README images generated from a new example deck, `examples/gallery`, with `npm run readme-images`.
+
+### Changed
+
+- The package now sits at the repository root, so you can install it with
+  `npm install -g github:AidanP771/deckforge`.
+- The `sources` and em-dash lint rules are now opt-in (`style.requireSources`, `style.banEmDash`).
+- `serve` listens on `127.0.0.1` by default; use `--host` to share on your network.
+- Dependencies are found even when npm hoists them into a parent project.
+- Code slides that step through `lines` keep the theme's code size (reveal.js was shrinking them).
+- The editor shows the deck path relative to where you started it.
+
+### Removed
+
+- The Claude Code skill, subagents and slash commands, and `deckforge install-claude`.
+
+## 0.1.0
+
+- First version: deck.json to reveal.js, the aurora and drafting themes, lint, snap,
+  collect and mark.

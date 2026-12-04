@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deckforge editor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/editor.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">deckforge <span id="deck-name" class="muted"></span></div>
+  <div class="bar-mid">
+    <span id="status" class="status" aria-live="polite">Loading…</span>
+  </div>
+  <div class="bar-right">
+    <label class="toggle" title="Show every slide's final state, or play its animations">
+      <input type="checkbox" id="play"> Play animations
+    </label>
+    <a id="present" class="btn" href="/deck/" target="_blank" rel="noopener">Present ↗</a>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main class="app">
+  <nav class="slides-pane" aria-label="Slides">
+    <button class="deck-settings" id="deck-settings" type="button">Deck settings</button>
+    <ol id="slide-list" class="slide-list"></ol>
+    <div class="add-slide">
+      <label for="add-layout" class="muted small">Add a slide after the selected one</label>
+      <div class="row">
+        <select id="add-layout"></select>
+        <button id="add" class="btn primary" type="button">Add</button>
+      </div>
+      <p id="add-help" class="muted small"></p>
+    </div>
+  </nav>
+
+  <section class="form-pane" aria-label="Slide content">
+    <div id="form"></div>
+  </section>
+
+  <section class="preview-pane" aria-label="Preview">
+    <div class="preview-frame"><iframe id="preview" title="Slide preview"></iframe></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="json" type="button">JSON</button>
+      <button role="tab" class="tab" data-tab="lint" type="button">Checks <span id="lint-count" class="count"></span></button>
+    </div>
+    <div class="tab-body" id="tab-json">
+      <p class="muted small" id="json-help">
+        This is the <code>deck.json</code> behind the selected slide. Everything you do in the
+        form is just this text. Edit it here to use fields the form does not show, or open the
+        file in any text editor. The full reference is in
+        <a href="https://github.com/AidanP771/deckforge/blob/main/docs/deck-json.md" target="_blank" rel="noopener">docs/deck-json.md</a>.
+      </p>
+      <textarea id="json" spellcheck="false" aria-label="JSON for the selected slide"></textarea>
+      <div class="row">
+        <button id="json-apply" class="btn" type="button">Apply JSON</button>
+        <span id="json-error" class="error small"></span>
+      </div>
+    </div>
+    <div class="tab-body" id="tab-lint" hidden>
+      <ul id="lint" class="lint"></ul>
+    </div>
+  </section>
+</main>
+
+<script src="/editor.js"></script>
+</body>
+</html>
