@@ -1,0 +1,9 @@
+{
+  "title": "My talk",
+  "slides": [
+    { "layout": "title", "kicker": "Where or when you are presenting", "title": "The title of your talk", "subtitle": "One line on what the audience will get from it" },
+    { "layout": "statement", "eyebrow": "The problem", "headline": "Say the one problem your talk is about in a single sentence" },
+    { "layout": "points", "headline": "Three things worth knowing about it", "points": ["First point", "Second point", { "text": "Third point", "sub": "A detail that supports it" }] },
+    { "layout": "statement", "headline": "End with the one thing you want people to remember" }
+  ]
+}

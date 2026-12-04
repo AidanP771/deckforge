@@ -1,0 +1,60 @@
+/* deckforge base: structure shared by every theme. Looks live in themes/<name>.css.
+   Rule of thumb: never set display, top or transform on a <section>. reveal.js owns
+   slide positioning and transitions; layouts live inside .frame. */
+
+:root { --ease: cubic-bezier(.7, 0, .2, 1); }
+
+.reveal .slides { text-align: left; }
+.reveal .slides > section,
+.reveal .slides > section > section { height: 100%; padding: 0; box-sizing: border-box; }
+
+.frame { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+html.reveal-print .frame { height: 720px; }
+.sheet { flex: 1; min-height: 0; display: flex; flex-direction: column; box-sizing: border-box; }
+.slide-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.slide-body.fill { align-items: stretch; }
+.section-wrap, .statement-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+.split { flex-direction: row; gap: 48px; }
+.split.flip { flex-direction: row-reverse; }
+.split-text { flex: 0 0 40%; }
+.split-visual { flex: 1; min-width: 0; display: flex; }
+
+.viz { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; margin: 0; box-sizing: border-box; }
+.viz svg { width: 100%; height: 100%; max-width: 100%; max-height: 100%; }
+.viz-chart { position: relative; }
+.viz-chart canvas { position: absolute; inset: 0; }
+.viz-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.reveal pre.viz-code { position: relative; margin: 0; box-shadow: none; width: 100%; }
+/* "lines" steps: the highlight plugin stacks one copy of the code per step */
+.reveal pre.code-wrapper > code.fragment { height: 100%; }
+.reveal .hljs:not(:first-child).fragment { position: absolute; top: 0; left: 0; width: 100%; box-sizing: border-box; }
+.viz-error { font-size: 16px; white-space: pre-wrap; padding: 14px; }
+
+.cards { display: grid; gap: 28px; }
+.cards.n2 { grid-template-columns: repeat(2, 1fr); }
+.cards.n3, .cards.n5, .cards.n6 { grid-template-columns: repeat(3, 1fr); }
+.cards.n4 { grid-template-columns: repeat(4, 1fr); }
+
+/* Fragment styles beyond the reveal.js built-ins */
+.reveal .fragment.slide-in { opacity: 0; transform: translateX(60px); transition: all .6s var(--ease); }
+.reveal .fragment.slide-in.visible { opacity: 1; transform: none; }
+.reveal .fragment.pop { opacity: 0; transform: translateY(-20px) scale(.85); transition: all .5s cubic-bezier(.3, 1.6, .5, 1); }
+.reveal .fragment.pop.visible { opacity: 1; transform: none; }
+
+/* "draw": true on a diagram slide. The runtime marks edges with .draw-edge and an
+   index; they draw themselves after the diagram fades in. */
+.draw .viz svg .draw-edge { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.present.draw .viz svg { animation: df-fade .7s var(--ease) backwards; }
+.present.draw .viz svg .draw-edge { animation: df-draw .9s var(--ease) forwards; animation-delay: calc(var(--i, 0) * .14s + .6s); }
+@keyframes df-draw { to { stroke-dashoffset: 0; } }
+@keyframes df-fade { from { opacity: 0; transform: scale(.96); } }
+
+/* Screenshot mode (deckforge snap): final state, no motion */
+html.snap *, html.snap *::before, html.snap *::after { animation: none !important; transition: none !important; }
+html.snap .draw .viz svg .draw-edge { stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }
+}
+html.reveal-print #bg { display: none; }

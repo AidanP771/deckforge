@@ -1,2 +1,7 @@
+node_modules/
+examples/*/build/
+decks/*/build/
+deckforge-demo/
+*.pdf
 .DS_Store
 deckforge.zip
