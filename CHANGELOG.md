@@ -11,6 +11,12 @@
 - An end-to-end test of embedded-deck navigation.
 - An end-to-end test of the visual editor in a real browser (skipped when no browser is installed).
 
+### Changed
+
+- Mermaid 11.4.1 → 11.17.2, which clears the high-severity `npm audit` warnings from its dependencies (DOMPurify, lodash-es).
+- CI runs with a read-only token, and its jobs time out instead of hanging.
+- The demo deck's title slide no longer names a specific university course.
+
 ### Fixed
 
 - Code that steps through `lines` no longer changes the size of its box on the first click.
