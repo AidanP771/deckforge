@@ -19,7 +19,7 @@ Flags take a value with a space or `=`: `--port 9000` and `--port=9000` both wor
 
 Checks Node, the installed packages, the browser used for PDF and screenshots, PlantUML, git,
 the GitHub CLI and your project config. Each missing item comes with how to fix it. It exits
-with status 1 only if something deckforge needs is missing.
+with status 1 only if something DeckForge needs is missing.
 
 ### `demo [folder]`
 
@@ -102,7 +102,7 @@ Static checks that need no browser:
 | Rule | Level | Catches |
 |---|---|---|
 | `deck-title`, `empty`, `headline` | error | Missing title, no slides, slide without a headline |
-| `theme`, `transition`, `steps`, `visibility` | error | Settings with values deckforge doesn't know |
+| `theme`, `transition`, `steps`, `visibility` | error | Settings with values DeckForge doesn't know |
 | `diagram`, `chart` | error | A diagram with no source, a chart with no series |
 | `todo` | error | Template placeholders still present |
 | `density`, `points`, `board`, `people`, `table` | warning | Too much text or too many items |

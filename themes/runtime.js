@@ -175,7 +175,81 @@
     transition: 'none', backgroundTransition: 'none', fragments: false, autoAnimate: false
   });
   if (print && !printSteps) Object.assign(config, { fragments: false, pdfSeparateFragments: false });
+  // ?embed: this deck is shown inside another slide, so leave the chrome to the outer deck
+  const embedded = /[?&]embed\b/.test(location.search);
+  if (embedded) Object.assign(config, { controls: false, progress: false, slideNumber: false, hash: false });
   await Reveal.initialize(config);
+  if (!still) linkEmbeddedDecks();
   // print-pdf mode shows every slide at once
   if (/print-pdf/.test(location.search)) document.querySelectorAll('canvas[data-chart]').forEach(makeChart);
+
+  // 5. Embedded decks. When a slide shows another deckforge deck in an iframe, "next"
+  // and "previous" (arrow keys, Page Up/Down, space, or a presentation clicker) step
+  // through the embedded deck first and move on when it reaches its end. Up and down
+  // still move through vertical stacks as usual.
+  function linkEmbeddedDecks() {
+    const NEXT = new Set(['ArrowRight', 'PageDown', 'n', 'N']);
+    const PREV = new Set(['ArrowLeft', 'PageUp', 'p', 'P']);
+    const direction = e => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return 0;
+      if (e.key === ' ') return e.shiftKey ? -1 : 1;
+      return NEXT.has(e.key) ? 1 : PREV.has(e.key) ? -1 : 0;
+    };
+    const typing = e => e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
+    // An embedded deck is any same-origin iframe on the current slide (or its
+    // background) whose page is a ready reveal.js deck.
+    const innerDeck = () => {
+      const slide = Reveal.getCurrentSlide();
+      const frames = [...(slide?.querySelectorAll('iframe') || []), ...(Reveal.getSlideBackground(slide)?.querySelectorAll('iframe') || [])];
+      for (const f of frames) {
+        try { const w = f.contentWindow; if (w && w.Reveal && w.__deckReady) return { win: w, R: w.Reveal }; } catch { /* other origin */ }
+      }
+      return null;
+    };
+    const atEnd = R => R.isLastSlide() && !R.availableFragments().next;
+    const atStart = R => R.isFirstSlide() && !R.availableFragments().prev;
+    const toEnd = R => { R.slide(R.getHorizontalSlides().length - 1, 0); while (R.availableFragments().next) R.nextFragment(); };
+
+    // Outer deck: hand next/previous to the embedded deck while it has somewhere to go.
+    window.addEventListener('keydown', e => {
+      const d = direction(e);
+      if (!d || typing(e) || Reveal.isOverview()) return;
+      const inner = innerDeck();
+      if (!inner || (d > 0 ? atEnd(inner.R) : atStart(inner.R))) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      d > 0 ? inner.R.next() : inner.R.prev();
+    }, true);
+
+    // Arriving on a slide with an embedded deck: start it from the beginning, or from
+    // the end when coming back from a later slide.
+    let last = Reveal.getIndices();
+    const enter = () => {
+      const now = Reveal.getIndices(), inner = innerDeck();
+      const back = now.h < last.h || (now.h === last.h && (now.v || 0) < (last.v || 0));
+      last = now;
+      if (!inner) return;
+      if (back) toEnd(inner.R); else inner.R.slide(0, 0, -1);
+    };
+    // A deck that is still loading when its slide appears starts at its first slide anyway.
+    Reveal.on('slidechanged', enter);
+
+    // Inner deck: if the presenter clicked into this embedded deck, keys arrive here.
+    // At either end, pass control back to the outer deck so a clicker never gets stuck.
+    if (window.parent !== window) {
+      let outer = null;
+      try { outer = window.parent.Reveal ? window.parent : null; } catch { /* other origin */ }
+      if (outer) {
+        window.addEventListener('keydown', e => {
+          const d = direction(e);
+          if (!d || typing(e) || Reveal.isOverview()) return;
+          if (d > 0 ? !atEnd(Reveal) : !atStart(Reveal)) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          outer.focus();
+          d > 0 ? outer.Reveal.next() : outer.Reveal.prev();
+        }, true);
+      }
+    }
+  }
 })();

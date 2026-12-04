@@ -90,7 +90,7 @@ deckforge serve my-talk --watch --open
 ```
 
 Save the file in your text editor and the browser reloads on the same slide. From here you
-have the whole of deckforge: [vertical stacks](themes-and-motion.md#vertical-stacks),
+have the whole of DeckForge: [vertical stacks](themes-and-motion.md#vertical-stacks),
 [auto-animate pairs](themes-and-motion.md#auto-animate), per-deck CSS, and
 [generating decks from scripts](scripting.md).
 

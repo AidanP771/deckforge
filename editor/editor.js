@@ -1,6 +1,6 @@
-/* deckforge visual editor.
+/* DeckForge visual editor.
    Edits deck.json through forms built from the layout schema (src/schema.js),
-   saves to the local deckforge server, and shows the built deck in a preview.
+   saves to the local DeckForge server, and shows the built deck in a preview.
    No framework and no build step: this file is served as is. */
 (() => {
   'use strict';
@@ -423,7 +423,7 @@
 
     form.append(
       h('h2', { class: 'form-title' }, `Slide ${n + 1}`),
-      h('p', { class: 'form-intro' }, def ? def.description : `"${layout}" is not a layout deckforge knows. Fix it in the JSON panel.`),
+      h('p', { class: 'form-intro' }, def ? def.description : `"${layout}" is not a layout DeckForge knows. Fix it in the JSON panel.`),
       h('div', { class: 'toolbar' },
         selectInput(Object.entries(schema.layouts).map(([k, d]) => ({ value: k, label: `Layout: ${d.label}` })), layout, l => {
           s.layout = l;
@@ -634,7 +634,7 @@
     schema = await (await fetch('/api/schema')).json();
     images = (await (await fetch('/api/images')).json()).images || [];
     $('deck-name').textContent = schema.deckPath;
-    document.title = `${schema.deckName} · deckforge editor`;
+    document.title = `${schema.deckName} · DeckForge editor`;
 
     const add = $('add-layout');
     for (const [k, d] of Object.entries(schema.layouts)) add.append(h('option', { value: k }, d.label));

@@ -1,10 +1,21 @@
-# deckforge
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
+    <img alt="DeckForge" src="docs/images/logo-light.png" width="440">
+  </picture>
+</h1>
+
+<p align="center">
+  <a href="https://github.com/AidanP771/deckforge/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/AidanP771/deckforge/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-818cf8"></a>
+  <img alt="Node 18 or newer" src="https://img.shields.io/badge/node-%E2%89%A518-c084fc">
+</p>
 
 **Slide decks as data.** You describe your slides in a small JSON file, or fill in a visual
-editor, and deckforge turns them into a polished [reveal.js](https://revealjs.com)
+editor, and DeckForge turns them into a polished [reveal.js](https://revealjs.com)
 presentation. It runs in any browser, works offline, and exports to PDF.
 
-![A title slide made with deckforge: "Offline sync doubled Atlas's weekly users" in the aurora theme](docs/images/hero.png)
+![A title slide made with DeckForge: "Offline sync doubled Atlas's weekly users" in the aurora theme](docs/images/hero.png)
 
 ```json
 { "layout": "metrics", "headline": "Sprint 2 closed 14 issues, six more than sprint 1",
@@ -18,10 +29,10 @@ theme, with a footer, slide numbers and speaker notes. You don't have to write a
 
 <p align="center"><sub>Every slide above is a few lines of JSON. See <a href="examples/gallery/deck.json">examples/gallery/deck.json</a>.</sub></p>
 
-## Why deckforge?
+## Why DeckForge?
 
 reveal.js is a great presentation engine, but building a good-looking deck with it means
-writing HTML by hand. deckforge keeps reveal.js and adds:
+writing HTML by hand. DeckForge keeps reveal.js and adds:
 
 - **Layouts you fill in instead of design.** Title, statement, points, split, cards, metrics,
   charts, diagrams, tables, timelines, status boards and more.
@@ -60,7 +71,7 @@ deckforge demo      # opens the demo deck in your browser
 browser. Use the arrow keys to move between slides and press **S** for speaker notes.
 Change a headline in `deckforge-demo/deck.json`, save, and the slide updates.
 
-> Can't run `npm link`? Use `node bin/deckforge.js` from inside the deckforge folder in place
+> Can't run `npm link`? Use `node bin/deckforge.js` from inside the `deckforge` folder in place
 > of `deckforge`, for example `node bin/deckforge.js demo`. See
 > [troubleshooting](docs/troubleshooting.md).
 
@@ -126,7 +137,7 @@ slide, or build a weekly status deck from your issue tracker. See [scripting](do
 |---|---|
 | `deckforge doctor` | Checks your setup and says how to fix anything missing |
 | `deckforge demo [folder]` | Copies the demo deck into a folder and opens it with live reload |
-| `deckforge init` | Sets up deckforge in the current folder |
+| `deckforge init` | Sets up DeckForge in the current folder |
 | `deckforge new [name] [--type blank\|standup\|present]` | Starts a new deck from a template |
 | `deckforge edit [deck]` | Opens the visual editor |
 | `deckforge serve [deck] [--watch] [--open]` | Presents a deck locally; `--watch` reloads when you save |
@@ -144,7 +155,7 @@ Every flag is covered in the [command reference](docs/cli.md).
 
 | Guide | Read it when |
 |---|---|
-| [Getting started](docs/getting-started.md) | You're installing deckforge for the first time, or you're new to Node or reveal.js |
+| [Getting started](docs/getting-started.md) | You're installing DeckForge for the first time, or you're new to Node or reveal.js |
 | [Visual editor](docs/visual-editor.md) | You want to build slides without writing JSON |
 | [deck.json reference](docs/deck-json.md) | You want every layout and field, with examples |
 | [Themes and motion](docs/themes-and-motion.md) | You want to change the look, or add builds, transitions and backgrounds |

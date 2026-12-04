@@ -62,3 +62,12 @@ html.snap .draw .viz svg .draw-edge { stroke-dashoffset: 0; }
 html.reveal-print #bg { display: none; }
 /* A word longer than the line (a URL, a long identifier) wraps instead of running off the slide */
 .reveal .sheet h1, .reveal .sheet h2, .reveal .sheet h3, .reveal .sheet p, .reveal .sheet li { overflow-wrap: break-word; }
+/* Line steps ("lines"): every highlighted copy of the code matches the first one's size,
+   so the box doesn't jump wider on the first click */
+.reveal pre.viz-code.code-wrapper { width: fit-content; max-width: 100%; }
+/* "strike" steps: draw the line on the text itself, so it sits through the middle of the
+   words at their own size instead of at the list item's smaller base size */
+.reveal .fragment.strike.visible { text-decoration: none; }
+.reveal .fragment.strike.visible :is(.pt, .sub, h3, p, .label, .value, td, span:not(:has(*))) {
+  text-decoration: line-through; text-decoration-thickness: .08em; text-decoration-color: currentColor;
+}

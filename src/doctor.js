@@ -6,9 +6,9 @@ import { launchBrowser } from './browser.js';
 const nm = (first, ...p) => first.startsWith('@') ? dep(`${first}/${p[0]}`, ...p.slice(1)) : dep(first, ...p);
 
 /**
- * Check everything deckforge uses and say how to fix what is missing.
+ * Check everything DeckForge uses and say how to fix what is missing.
  * Each check is { name, status: 'ok' | 'warn' | 'fail', detail, fix? }.
- * 'fail' means deckforge cannot build decks; 'warn' means an optional feature is off.
+ * 'fail' means DeckForge cannot build decks; 'warn' means an optional feature is off.
  */
 export async function doctor({ root, config }) {
   const checks = [];

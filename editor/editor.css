@@ -24,7 +24,9 @@ a { color: var(--accent); }
 [hidden] { display: none !important; }
 
 .bar { display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
-.brand { font-weight: 700; }
+.brand { font-weight: 700; display: flex; align-items: center; gap: 8px; letter-spacing: -0.01em; }
+.brand img { display: block; }
+.brand .forge { background: linear-gradient(100deg, #818cf8, #e879f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .brand .muted { font-weight: 400; margin-left: 6px; }
 .bar-mid { flex: 1; }
 .bar-right { display: flex; gap: 12px; align-items: center; }

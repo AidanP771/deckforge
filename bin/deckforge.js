@@ -198,7 +198,7 @@ the page reloads with your change. Or press Ctrl+C and run
   version() { console.log(readJSON(path.join(PKG_ROOT, 'package.json')).version); },
 
   help() {
-    console.log(`deckforge: slide decks as data, presented with reveal.js
+    console.log(`DeckForge: slide decks as data, presented with reveal.js
 
 Getting started
   doctor                       Check your setup and say how to fix anything missing
