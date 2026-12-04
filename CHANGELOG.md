@@ -18,6 +18,7 @@
 - `snap` now catches text that runs off a slide even when its box fits, such as a long URL in a headline.
 - Words longer than a line (URLs, long identifiers) wrap instead of running off the slide.
 - aurora: particles spread over the whole slide when a deck starts hidden, for example inside an iframe or a background tab.
+- A deck embedded on a slide that isn't showing yet waits until it is shown before drawing, so its Mermaid diagrams no longer fail with "svg element not in render tree".
 
 ## 0.2.0
 

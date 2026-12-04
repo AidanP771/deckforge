@@ -1,9 +1,22 @@
-/* deckforge browser runtime: renders diagrams and charts, then starts Reveal.
+/* DeckForge browser runtime: renders diagrams and charts, then starts Reveal.
    Reveal does the presenting (transitions, fragments, auto-animate, plugins);
    this file only prepares content and adds small enter effects on top. */
 (async function () {
   window.__deckErrors = [];
   const deck = window.__deck || {};
+
+  // A deck can start while it isn't laid out at all: inside an iframe on a slide that
+  // isn't showing yet (reveal.js keeps far-away slides out of layout). Nothing can be
+  // measured then, so Mermaid fails ("svg element not in render tree"). Wait until the
+  // page has a size; the iframe gets one, and a resize event, when its slide is shown.
+  const laidOut = () => innerWidth > 0 && innerHeight > 0 && document.documentElement.getClientRects().length > 0;
+  if (!laidOut()) {
+    await new Promise(resolve => {
+      const check = () => { if (laidOut()) { removeEventListener('resize', check); clearInterval(poll); resolve(); } };
+      addEventListener('resize', check);
+      const poll = setInterval(check, 250); // in case no resize event arrives
+    });
+  }
   // ?snap is set by `deckforge snap`: final state of every slide, no motion.
   const snap = /[?&]snap\b/.test(location.search);
   // ?print-pdf is reveal.js's print layout (used by `deckforge pdf`). It also shows
