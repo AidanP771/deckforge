@@ -7,7 +7,7 @@ your issue tracker.
 
 ## Generate deck.json from any language
 
-The simplest approach needs no deckforge API at all. Write the file, then run the CLI.
+The simplest approach needs no DeckForge API at all. Write the file, then run the CLI.
 
 ```python
 # make_deck.py: build a chart slide from a CSV with columns "month,signups"
@@ -35,7 +35,7 @@ python make_deck.py && deckforge pdf signups
 
 ## The Node API
 
-To call deckforge from JavaScript, add it to your project:
+To call DeckForge from JavaScript, add it to your project:
 
 ```bash
 npm install github:AidanP771/deckforge     # or: npm install /path/to/your/deckforge/clone

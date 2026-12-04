@@ -22,7 +22,7 @@ const RELOAD_CLIENT = `<script>(() => {
   es.addEventListener('build-error', e => {
     bar = bar || document.body.appendChild(Object.assign(document.createElement('pre'), { id: 'deckforge-error' }));
     bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:12px 16px;background:#b91c1c;color:#fff;font:14px/1.4 ui-monospace,monospace;white-space:pre-wrap';
-    bar.textContent = 'deckforge could not build the deck:\\n' + JSON.parse(e.data).message;
+    bar.textContent = 'DeckForge could not build the deck:\\n' + JSON.parse(e.data).message;
   });
 })();</script>`;
 

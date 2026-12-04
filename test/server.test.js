@@ -69,7 +69,7 @@ test('editor: refuses requests for other host names (DNS rebinding)', async () =
 test('editor: saves valid decks and rejects invalid ones', async () => {
   const { dir, srv, url } = await start({ editor: true });
   try {
-    assert.match(await (await fetch(url)).text(), /deckforge editor/);
+    assert.match(await (await fetch(url)).text(), /DeckForge editor/);
     const got = await (await fetch(`${url}api/deck`)).json();
     assert.equal(got.title, 'Server test');
 

@@ -1,4 +1,4 @@
-# Contributing to deckforge
+# Contributing to DeckForge
 
 Thanks for helping. Bug reports, docs fixes, new layouts and new themes are all welcome.
 

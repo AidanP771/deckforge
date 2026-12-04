@@ -19,7 +19,7 @@ that explain the command; you don't need to type those.
 
 ## 2. Install Node.js and git
 
-deckforge runs on **Node.js** (version 18 or newer). You'll use **git** to download it.
+DeckForge runs on **Node.js** (version 18 or newer). You'll use **git** to download it.
 
 Check whether you already have them:
 
@@ -38,9 +38,9 @@ If either command says "not found" or Node prints a version below 18:
 
 Close the terminal, open a new one, and run the two check commands again.
 
-## 3. Download deckforge
+## 3. Download DeckForge
 
-Choose where to keep deckforge (your home folder is fine), then:
+Choose where to keep DeckForge (your home folder is fine), then:
 
 ```bash
 git clone https://github.com/AidanP771/deckforge.git
@@ -48,7 +48,7 @@ cd deckforge
 npm install
 ```
 
-`npm install` downloads the libraries deckforge uses: reveal.js, Mermaid, Chart.js, fonts and
+`npm install` downloads the libraries DeckForge uses: reveal.js, Mermaid, Chart.js, fonts and
 Playwright. It takes a minute and prints a summary like `added 180 packages`. Warnings about
 deprecated packages are normal.
 
@@ -88,8 +88,8 @@ You'll see something like:
 ```
 
 - **✓** means the item works.
-- **–** means an optional feature is off. deckforge still builds and presents decks without it.
-- **✗** means something deckforge needs is missing. The line below it says how to fix it.
+- **–** means an optional feature is off. DeckForge still builds and presents decks without it.
+- **✗** means something DeckForge needs is missing. The line below it says how to fix it.
 
 To turn on PDF export and slide screenshots, download a browser for Playwright once:
 
@@ -124,7 +124,7 @@ The deck is a reveal.js presentation, so these keys work in every deck you make:
 | **Ctrl + Shift + F** | Search the slides |
 
 Some slides build step by step: each click shows the next point. That's a reveal.js
-**fragment**, and deckforge calls it `steps`.
+**fragment**, and DeckForge calls it `steps`.
 
 ### Change something
 
@@ -135,7 +135,7 @@ change the words, and save. The browser reloads with your change.
 ## 7. Make your own deck
 
 Stop the demo with **Ctrl+C**. Go to the folder where you want your presentations to live. A
-project folder works well, because deckforge can read its git history for status decks.
+project folder works well, because DeckForge can read its git history for status decks.
 
 ```bash
 cd ~/Documents/my-project

@@ -161,6 +161,34 @@ someone asks.
 
 Keep your main story on the top row.
 
+## Embedding a deck in a slide
+
+You can show one deck inside another: a live demo of an earlier talk, or the same content in
+two themes. Build the inner deck, copy its `build/` folder into the outer deck's `media/`
+folder, and point an iframe at it:
+
+```bash
+deckforge build demo-talk
+cp -r decks/demo-talk/build decks/my-talk/media/demo-talk
+```
+
+```json
+{ "layout": "html", "headline": "Here's the talk from last month",
+  "html": "<iframe src=\"media/demo-talk/index.html?embed\" style=\"width:100%;height:100%;border:0\"></iframe>" }
+```
+
+- **Next and previous step through the embedded deck first.** The arrow keys, Page Up and
+  Page Down, Space, and presentation clickers move through every slide and step of the
+  embedded deck, then carry on with yours when it reaches its end. Going backwards works
+  the same way.
+- **Clicking into it is safe.** If you click inside the embedded deck, its keys work
+  directly, and at either end control passes back to the outer deck, so a clicker never
+  gets stuck.
+- **`?embed`** hides the embedded deck's own arrows, progress bar and slide number.
+
+This works for any DeckForge deck served from the same place as yours (anything under
+`media/` is).
+
 ## Backup and hidden slides
 
 | Field | Effect |

@@ -46,6 +46,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: Tests, including the visual editor in a real browser
+        run: npm test
       - run: node bin/deckforge.js doctor
       - run: node bin/deckforge.js check examples/sad-demo
       - run: node bin/deckforge.js pdf examples/sad-demo --out sad-demo.pdf

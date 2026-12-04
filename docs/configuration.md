@@ -1,8 +1,8 @@
 # Configuration
 
-`deckforge init` creates `.deckforge/config.json` in the current folder. Every deckforge
+`deckforge init` creates `.deckforge/config.json` in the current folder. Every DeckForge
 command run in that folder, or in any folder below it, uses these settings. Without a config
-file, deckforge uses the defaults below and keeps decks in `./decks`.
+file, DeckForge uses the defaults below and keeps decks in `./decks`.
 
 Settings in a deck's own `deck.json` (`theme`, `reveal`, `team`, `project`) override the
 config for that deck.

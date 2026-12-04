@@ -9,10 +9,10 @@ each problem.
 
 `npm link` didn't run, or your terminal can't find npm's global commands.
 
-- Run `npm link` again from inside the deckforge folder, then open a new terminal.
+- Run `npm link` again from inside the `deckforge` folder, then open a new terminal.
 - Check where npm puts global commands with `npm prefix -g`. The `bin` folder inside it
   (on Windows, the folder itself) must be on your `PATH`.
-- Or skip the global command: from inside the deckforge folder, run
+- Or skip the global command: from inside the `deckforge` folder, run
   `node bin/deckforge.js demo` (and so on) wherever the docs say `deckforge`.
 
 ### `npm link` fails with EACCES
@@ -57,7 +57,7 @@ higher.
 deckforge: Port 8686 is already in use. Try another one with --port 8687.
 ```
 
-Another deckforge (or another program) is using that port. Stop it with Ctrl+C in its
+Another DeckForge (or another program) is using that port. Stop it with Ctrl+C in its
 terminal, or add `--port 8690`.
 
 ### The browser didn't open
@@ -107,7 +107,7 @@ change its direction (`flowchart TD` instead of `flowchart LR` for tall diagrams
 
 ### "Playwright is not installed" or "No browser found"
 
-PDF export and screenshots need a browser that deckforge can control.
+PDF export and screenshots need a browser that DeckForge can control.
 
 ```bash
 npx playwright install chromium     # run inside the deckforge folder
@@ -124,7 +124,7 @@ $env:DECKFORGE_CHROME = "C:\Program Files\Google\Chrome\Application\chrome.exe" 
 On Linux servers, `npx playwright install --with-deps chromium` also installs the system
 libraries Chromium needs.
 
-### Exporting a PDF without deckforge pdf
+### Exporting a PDF without `deckforge pdf`
 
 Open the deck with `?print-pdf` at the end of the URL
 (`http://127.0.0.1:8686/?print-pdf`), then print to PDF from Chrome or Edge with

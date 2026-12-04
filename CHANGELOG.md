@@ -1,8 +1,28 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- A logo, and the name is now written DeckForge (the command stays `deckforge`).
+- Embedded decks: when a slide shows another DeckForge deck in an iframe, next and previous
+  (arrow keys, Page Up/Down, Space, presentation clickers) step through it first. `?embed`
+  hides its controls. See "Embedding a deck in a slide" in the themes and motion guide.
+- An end-to-end test of embedded-deck navigation.
+- An end-to-end test of the visual editor in a real browser (skipped when no browser is installed).
+
+### Fixed
+
+- Code that steps through `lines` no longer changes the size of its box on the first click.
+- `strike` steps draw the line through the middle of the text at its own size.
+- `snap` now catches text that runs off a slide even when its box fits, such as a long URL in a headline.
+- Words longer than a line (URLs, long identifiers) wrap instead of running off the slide.
+- aurora: particles spread over the whole slide when a deck starts hidden, for example inside an iframe or a background tab.
+- A deck embedded on a slide that isn't showing yet waits until it is shown before drawing, so its Mermaid diagrams no longer fail with "svg element not in render tree".
+
 ## 0.2.0
 
-deckforge is now a standalone tool that anyone can install and use.
+DeckForge is now a standalone tool that anyone can install and use.
 
 ### Added
 

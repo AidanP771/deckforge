@@ -50,6 +50,20 @@ export async function snap(deckDir) {
             break;
           }
         }
+        // Text can spill out of a box that itself fits (a long URL in a narrow
+        // headline), so measure where the text really ends, not just the boxes.
+        const walker = document.createTreeWalker(sec.querySelector('.sheet') || sec, NodeFilter.SHOW_TEXT);
+        const range = document.createRange();
+        for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+          if (!t.textContent.trim() || t.parentElement.closest('svg, canvas, .viz-code')) continue;
+          range.selectNodeContents(t);
+          const r = range.getBoundingClientRect();
+          if (r.width && (r.right > box.right + 1 || r.left < box.left - 1 || r.bottom > box.bottom + 1)) {
+            const text = t.textContent.trim().replace(/\s+/g, ' ');
+            problems.push(`Text runs off the slide: "${text.length > 50 ? text.slice(0, 50) + '…' : text}".`);
+            break;
+          }
+        }
         for (const svg of sec.querySelectorAll('.viz svg')) {
           const r = svg.getBoundingClientRect();
           const text = svg.querySelector('text');
