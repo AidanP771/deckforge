@@ -120,7 +120,8 @@ Opens the built deck in a headless browser, shows every slide's final state, and
 `build/snaps/01.png`, `02.png` and so on. It also writes `build/snaps/report.json` and prints
 problems:
 
-- content that overflows its slide or runs past the edge
+- content that overflows its slide or runs past the edge, including text that spills out
+  of its box (a long URL in a headline, for example)
 - diagrams scaled so small their text is hard to read
 - Mermaid or chart errors
 

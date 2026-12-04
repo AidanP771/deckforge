@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- An end-to-end test of the visual editor in a real browser (skipped when no browser is installed).
+
+### Fixed
+
+- `snap` now catches text that runs off a slide even when its box fits, such as a long URL in a headline.
+- Words longer than a line (URLs, long identifiers) wrap instead of running off the slide.
+- aurora: particles spread over the whole slide when a deck starts hidden, for example inside an iframe or a background tab.
+
 ## 0.2.0
 
 deckforge is now a standalone tool that anyone can install and use.

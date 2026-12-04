@@ -60,3 +60,5 @@ html.snap .draw .viz svg .draw-edge { stroke-dashoffset: 0; }
   *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }
 }
 html.reveal-print #bg { display: none; }
+/* A word longer than the line (a URL, a long identifier) wraps instead of running off the slide */
+.reveal .sheet h1, .reveal .sheet h2, .reveal .sheet h3, .reveal .sheet p, .reveal .sheet li { overflow-wrap: break-word; }

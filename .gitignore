@@ -1,7 +1,43 @@
+# Dependencies
 node_modules/
+.npm/
+
+# Logs and debug output
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Packed packages (npm pack)
+*.tgz
+
+# deckforge output: builds, screenshots, PDFs and local state
 examples/*/build/
 decks/*/build/
 deckforge-demo/
 *.pdf
+.deckforge/context/
+.deckforge/state.json
+
+# Test and coverage output
+coverage/
+test-results/
+playwright-report/
+
+# Editors and operating systems
 .DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Environment files
+.env
+.env.*
+
+# Old local leftovers
 deckforge.zip
+state/
