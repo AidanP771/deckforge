@@ -4,10 +4,15 @@ on:
   push:
   pull_request:
 
+# Read-only token: CI only checks out and tests.
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Test (Node ${{ matrix.node }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -38,6 +43,8 @@ jobs:
   browser:
     name: PDF and screenshots
     runs-on: ubuntu-latest
+    # A stuck browser download should fail, not hang for hours
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

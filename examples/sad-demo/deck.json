@@ -5,7 +5,7 @@
   "meta": { "rev": "a1b2c3d", "date": "2026-10-22" },
   "team": ["Alex", "Teammate B", "Teammate C", "Teammate D"],
   "slides": [
-    { "layout": "title", "particles": 1, "kicker": "COIS 2620H, systems analysis and design", "title": "Coursebook puts grades, rooms and due dates in one place", "subtitle": "A course system for a multi-department university, built for the people who use it daily.",
+    { "layout": "title", "particles": 1, "kicker": "Systems analysis and design, course project", "title": "Coursebook puts grades, rooms and due dates in one place", "subtitle": "A course system for a multi-department university, built for the people who use it daily.",
       "notes": "Move the mouse over the background: the particle field reacts." },
     { "layout": "statement", "autoAnimate": true, "eyebrow": "The problem", "headline": "Students check four systems to answer one simple question",
       "sub": "What is due, where is it, and how am I doing? Sample content: replace with your interview findings.",
