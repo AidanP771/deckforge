@@ -111,9 +111,22 @@ export function createServer({ deckDir, config, root, watch = false, editor = fa
       }
       schedule();
     };
-    for (const dir of [deckDir, path.join(deckDir, 'images'), path.join(deckDir, 'media')]) {
-      if (fs.existsSync(dir)) watchers.push(fs.watch(dir, onChange(dir)));
-    }
+    const watched = new Set();
+    const watchDir = dir => {
+      if (watched.has(dir) || !fs.existsSync(dir)) return;
+      watched.add(dir);
+      watchers.push(fs.watch(dir, onChange(dir)));
+    };
+    // images/ or media/ made after start: watch them from then on
+    const addLater = onChange(deckDir);
+    const top = (type, name) => {
+      if (name === 'images' || name === 'media') watchDir(path.join(deckDir, name));
+      addLater(type, name);
+    };
+    watched.add(deckDir);
+    watchers.push(fs.watch(deckDir, top));
+    watchDir(path.join(deckDir, 'images'));
+    watchDir(path.join(deckDir, 'media'));
   }
 
   function serveFile(res, file, inject) {
@@ -167,8 +180,19 @@ export function createServer({ deckDir, config, root, watch = false, editor = fa
     return json(res, 404, { error: 'Unknown API route' });
   }
 
+  // DNS rebinding guard: a web page can point its own domain at 127.0.0.1 and then
+  // talk to this server as "same origin". Only answer to loopback names, unless the
+  // user chose another --host on purpose.
+  const loopback = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(host);
+  const hostAllowed = h => {
+    if (!loopback) return true;
+    const name = String(h || '').replace(/:\d+$/, '');
+    return ['127.0.0.1', 'localhost', '[::1]'].includes(name);
+  };
+
   const server = http.createServer(async (req, res) => {
     try {
+      if (!hostAllowed(req.headers.host)) return res.writeHead(403, { 'Content-Type': 'text/plain' }).end('Forbidden host');
       const url = new URL(req.url, 'http://localhost');
       const route = decodeURIComponent(url.pathname);
       if (route === '/__events' && live) {
@@ -196,7 +220,8 @@ export function createServer({ deckDir, config, root, watch = false, editor = fa
     server,
     rebuild,
     async listen() {
-      if (live || !fs.existsSync(path.join(buildDir, 'index.html'))) await rebuild();
+      // Always build first, so a deck edited since its last build is never shown stale.
+      await rebuild();
       if (live) startWatching();
       await new Promise((resolve, reject) => {
         server.once('error', e => reject(e.code === 'EADDRINUSE'

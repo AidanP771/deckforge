@@ -60,7 +60,7 @@ Opens the [visual editor](visual-editor.md) at `http://127.0.0.1:8687/`.
 
 ### `serve [deck]`
 
-Serves the built deck at `http://127.0.0.1:8686/`. Builds it first if needed.
+Builds the deck, then serves it at `http://127.0.0.1:8686/`.
 
 | Flag | Effect |
 |---|---|

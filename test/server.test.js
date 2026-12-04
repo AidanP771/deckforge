@@ -34,6 +34,38 @@ test('serve: presents the built deck and refuses paths outside it', async () => 
   } finally { await srv.close(); }
 });
 
+// Raw request with a chosen Host header, as a DNS-rebinding page would send.
+function withHost(url, p, host) {
+  const u = new URL(url);
+  return new Promise((resolve, reject) => {
+    http.get({ host: u.hostname, port: u.port, path: p, headers: { Host: host } }, res => { res.resume(); resolve(res.statusCode); }).on('error', reject);
+  });
+}
+
+test('serve: rebuilds on start, so an edited deck is never shown stale', async () => {
+  const dir = tempDeck(deck);
+  const opts = { deckDir: dir, config: testConfig(), root: null, port: 0, log: () => {} };
+  let srv = createServer(opts);
+  await srv.listen();
+  await srv.close();
+  fs.writeFileSync(path.join(dir, 'deck.json'), JSON.stringify({ ...deck, title: 'Edited later' }));
+  srv = createServer(opts);
+  const url = await srv.listen();
+  try {
+    assert.match(await (await fetch(url)).text(), /<title>Edited later<\/title>/);
+  } finally { await srv.close(); }
+});
+
+test('editor: refuses requests for other host names (DNS rebinding)', async () => {
+  const { srv, url } = await start({ editor: true });
+  try {
+    const port = new URL(url).port;
+    assert.equal(await withHost(url, '/api/deck', `evil.example:${port}`), 403);
+    assert.equal(await withHost(url, '/api/deck', `localhost:${port}`), 200);
+    assert.equal(await withHost(url, '/api/deck', `127.0.0.1:${port}`), 200);
+  } finally { await srv.close(); }
+});
+
 test('editor: saves valid decks and rejects invalid ones', async () => {
   const { dir, srv, url } = await start({ editor: true });
   try {
